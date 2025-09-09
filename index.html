@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tolima-Style Lechona Recipe</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <h1> <i class="fas fa-utensils"></i> Tolima-Style Lechona</h1>
+        <p>A traditional Colombian dish full of flavor and culture</p>
+        <nav>
+            <ul>
+                <li><a href="index.html">Recipe</a></li>
+                <li><a href="history.html">History</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="image">
+            <img src="assets/lechona.webp" alt="Tolima-Style Lechona" style="width: 40rem;" />
+        </section>
+
+        <section>
+            <h2><i class="fas fa-seedling"></i> Ingredients</h2>
+            <p id="ingredient-counter">You have 0 of 7 ingredients</p>
+            <ul class="ingredients">
+                <li>
+                    <input type="checkbox" id="ing1" />
+                    <label for="ing1"><span class="icon">🐖</span>1 deboned pig (approx. 20 kg)</label>
+                </li>
+
+                <li>
+                    <input type="checkbox" id="ing3" />
+                    <label for="ing3"><span class="icon">🫘</span>5 pounds of yellow peas</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="ing4" />
+                    <label for="ing4"><span class="icon">🧅</span>3 pounds of green onion</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="ing5" />
+                    <label for="ing5"><span class="icon">🥔</span>3 pounds of potatoes</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="ing6" />
+                    <label for="ing6"><span class="icon">🧂</span>Cumin, salt, and pepper to taste</label>
+                </li>
+                <li>
+                    <input type="checkbox" id="ing7" />
+                    <label for="ing7"><span class="icon">🌶️</span>Achiote for coloring</label>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2><i class="fas fa-fire"></i> Preparation</h2>
+            <ol class="preparation">
+                <li><span class="icon">🔪</span> Clean and prepare the pig.</li>
+                <li><span class="icon">🍲</span> Cook the yellow peas until soft.</li>
+                <li><span class="icon">🧂</span> Prepare a seasoning mix with onion, achiote, and spices.</li>
+                <li><span class="icon">🥣</span> Mix the potatoes, peas, and seasoning.</li>
+                <li><span class="icon">🍖</span> Stuff the pig with this mixture.</li>
+                <li><span class="icon">🪡</span> Sew the pig's skin to close it.</li>
+                <li><span class="icon">🔥</span> Roast slowly for 8 to 10 hours.</li>
+                <li><span class="icon">🫓🍋</span> Serve hot with arepas and lime.</li>
+            </ol>
+            <section>
+                <h2><i class="fas fa-video"></i> Video: How to Prepare Lechona</h2>
+                <div class="video-container">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/OULxrx-ZBf0"
+                        title="YouTube video player" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </section>
+
+        </section>
+
+        <section>
+            <h2><i class="fa-solid fa-lightbulb"></i> Tips</h2>
+            <p>Traditional lechona is cooked in a clay oven, which enhances its unique flavor.</p>
+            <p>The original Tolima region Lechona does not have rice!</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Created by <a href="https://juangaitanportafolio.framer.website/" target="_blank">Juan Pablo Gaitan
+                Torrente</a></p>
+        <div class="social-links">
+            <a href="https://www.facebook.com/juanpablo.gaitantorrente" target="_blank"><i
+                    class="fab fa-facebook"></i></a>
+            <a href="https://twitter.com/" target="_blank"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://www.instagram.com/juanpagt99/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/juan-pablo-gait%C3%A1n-torrente-670714205/" target="_blank"><i
+                    class="fab fa-linkedin"></i></a>
+        </div>
+    </footer>
+
+
+    <script>
+        const checkboxes = document.querySelectorAll('.ingredients input[type="checkbox"]');
+        const counter = document.getElementById('ingredient-counter');
+
+        function updateCounter() {
+            const checked = document.querySelectorAll('.ingredients input[type="checkbox"]:checked').length;
+            counter.textContent = `You have ${checked} of ${checkboxes.length} ingredients`;
+        }
+
+        checkboxes.forEach(chk => {
+            chk.addEventListener('change', () => {
+                chk.nextElementSibling.classList.toggle('checked', chk.checked);
+                updateCounter();
+            });
+        });
+
+        updateCounter();
+    </script>
+</body>
+
+</html>
